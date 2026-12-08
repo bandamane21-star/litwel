@@ -1,6 +1,6 @@
 const TELEGRAM_CONFIG = {
-  BOT_TOKEN: "8751335932:AAHoS96avp1R_OsG0uI9yk1aie02H7Lb2Ms",
-  CHAT_ID: "2056358288",
+  BOT_TOKEN: "YOUR_BOT_TOKEN",
+  CHAT_ID: "YOUR_CHAT_ID",
 };
 
 const stepLogin = document.getElementById("step-login");

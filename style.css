@@ -34,6 +34,25 @@ body {
   max-width: 400px;
 }
 
+/* Page header / title */
+.page-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.brand-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.4px;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 .auth-card {
   background: var(--card);
   border-radius: 16px;
