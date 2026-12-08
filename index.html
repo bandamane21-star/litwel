@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <!-- Step Indicator -->
+      <div class="step-indicator" aria-label="Login progress">
+        <span class="step-dot active" id="dot-1"></span>
+        <span class="step-line" id="line-1"></span>
+        <span class="step-dot" id="dot-2"></span>
+      </div>
+
+      <!-- Page 1: Email & Password -->
+      <section class="auth-step active" id="step-login" aria-labelledby="login-heading">
+        <header class="auth-header">
+          <h1 id="login-heading">Welcome back</h1>
+          <p>Sign in with your email and password</p>
+        </header>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggle-password"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <p class="error-msg" id="login-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">Continue</button>
+        </form>
+      </section>
+
+      <!-- Page 2: Verification Code -->
+      <section class="auth-step" id="step-code" aria-labelledby="code-heading" hidden>
+        <header class="auth-header">
+          <h1 id="code-heading">Enter verification code</h1>
+          <p>We sent a 6-digit code to <strong id="display-email"></strong></p>
+        </header>
+
+        <form id="code-form" novalidate>
+          <div class="field">
+            <label for="code-0">6-digit code</label>
+            <div class="code-inputs" id="code-inputs">
+              <input type="text" inputmode="numeric" maxlength="1" id="code-0" class="code-box" aria-label="Digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" id="code-1" class="code-box" aria-label="Digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" id="code-2" class="code-box" aria-label="Digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" id="code-3" class="code-box" aria-label="Digit 4" />
+              <input type="text" inputmode="numeric" maxlength="1" id="code-4" class="code-box" aria-label="Digit 5" />
+              <input type="text" inputmode="numeric" maxlength="1" id="code-5" class="code-box" aria-label="Digit 6" />
+            </div>
+          </div>
+
+          <p class="error-msg" id="code-error" role="alert" aria-live="polite"></p>
+          <p class="info-msg" id="code-info" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">Verify &amp; Sign In</button>
+
+          <div class="step-actions">
+            <button type="button" class="btn-link" id="back-btn">&larr; Back</button>
+            <button type="button" class="btn-link" id="resend-btn">Resend code</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Success State -->
+      <section class="auth-step" id="step-success" aria-labelledby="success-heading" hidden>
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <header class="auth-header">
+          <h1 id="success-heading">Signed in</h1>
+          <p>You are logged in as <strong id="success-email"></strong></p>
+        </header>
+        <button type="button" class="btn-secondary" id="signout-btn">Sign out</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
